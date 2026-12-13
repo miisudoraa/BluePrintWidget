@@ -2,7 +2,7 @@
 
 #include <QtWidgets/QMainWindow>
 #include "ui_BluePrintWidget.h"
-#include "BasicBluePrintUnit.h"
+#include "BluePrintEditorWidget.h"
 
 class BluePrintWidget : public QMainWindow
 {
@@ -14,6 +14,5 @@ public:
 
 private:
     Ui::BluePrintWidgetClass ui;
-    BasicBluePrintUnit* testUnit;
+	BluePrintEditorWidget* testUnit;	//蓝图编辑器窗口
 };
-

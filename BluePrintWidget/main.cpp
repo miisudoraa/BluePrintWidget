@@ -1,4 +1,4 @@
-#include "BluePrintWidget.h"
+#include "mainWindow.h"
 #include <QtWidgets/QApplication>
 
 int main(int argc, char *argv[])

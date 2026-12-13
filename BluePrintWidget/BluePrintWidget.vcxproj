@@ -105,11 +105,30 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
   </PropertyGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <ClCompile>
-      <AdditionalIncludeDirectories>$(solutionDir)BluePrintWidget\BasicBluePrintUnit;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-    </ClCompile>
-  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtRcc Include="BluePrintWidget.qrc" />
+    <QtUic Include="BluePrintWidget.ui" />
+    <QtMoc Include="mainWindow.h" />
+    <ClCompile Include="BlueprintConnection.cpp" />
+    <ClCompile Include="BlueprintEditorWidget.cpp" />
+    <ClCompile Include="BlueprintNode.cpp" />
+    <ClCompile Include="BlueprintScene.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="mainWindow.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="BlueprintEditorWidget.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="BlueprintScene.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="BlueprintNode.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="BlueprintConnection.h" />
+    <ClInclude Include="BlueprintPin.h" />
+  </ItemGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
     <ClCompile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -166,17 +185,6 @@
       <OptimizeReferences>true</OptimizeReferences>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <QtRcc Include="BluePrintWidget.qrc" />
-    <QtUic Include="BluePrintWidget.ui" />
-    <QtMoc Include="BluePrintWidget.h" />
-    <ClCompile Include="BasicBluePrintUnit\BasicBluePrintUnit.cpp" />
-    <ClCompile Include="BluePrintWidget.cpp" />
-    <ClCompile Include="main.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <QtMoc Include="BasicBluePrintUnit\BasicBluePrintUnit.h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
     <Import Project="$(QtMsBuild)\qt.targets" />
