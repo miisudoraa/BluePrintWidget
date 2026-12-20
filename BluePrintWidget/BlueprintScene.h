@@ -5,6 +5,7 @@
 #include <QPainter>
 #include <QPen>
 #include <QBrush>
+#include "BlueprintPin.h"
 
 /*
 - 网格背景。
@@ -32,6 +33,10 @@ protected:
 	// 重写绘制背景，实现网格
 	void drawBackground(QPainter* painter, const QRectF& rect) override;
 
+private:
+	//test
+	void printNodeInfo(const QString& nodeName, const NodeType& nodeType, const QPointF& scenePos);
+	void printPinInfo(const QString& nodeName, const int& pinId, const QString& pinName, const PinType& pinType, const QPointF& scenePos);
 private:
 	qreal _gridSize;
 	QColor _gridColor;

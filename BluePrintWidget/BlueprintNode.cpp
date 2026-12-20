@@ -3,6 +3,7 @@
 #include <QGraphicsDropShadowEffect>
 #include <QGraphicsScene>
 #include <QGraphicsSceneMouseEvent>
+
 /*
 * @brief 构造函数
 * @param nodeType 节点类型
@@ -11,7 +12,7 @@
 * @return
 */
 BlueprintNode::BlueprintNode(NodeType nodeType, const QString& name, QGraphicsItem* parent)
-	: QGraphicsObject(parent), _nodeType(nodeType), _nodeName(name),_titleColor(QColor("#4A9EFF")),_bodyColor(QColor("#2D2D30")),_totalHeight(100.0),_isDraggingPin(false), _draggingPinId(-1)
+	: QGraphicsObject(parent),_nodeId(g_nodeIdSeq), _nodeType(nodeType), _nodeName(name), _titleColor(QColor("#4A9EFF")), _bodyColor(QColor("#2D2D30")), _totalHeight(100.0), _isDraggingPin(false), _draggingPinId(-1)
 {
 	setFlags(ItemIsMovable | ItemIsSelectable | ItemSendsGeometryChanges);
 	setAcceptHoverEvents(true);
@@ -170,6 +171,8 @@ void BlueprintNode::paint(QPainter* painter, const QStyleOptionGraphicsItem* opt
 void BlueprintNode::addInputPin(const QString& name, PinType type)
 {
 	_inputPins.append({ _nextPinId++, name, PinDirection::Input, type, 0, 0 });
+	updateSize();
+	emit pinsChanged();
 }
 /*
 * @brief 添加输出引脚
@@ -180,6 +183,8 @@ void BlueprintNode::addInputPin(const QString& name, PinType type)
 void BlueprintNode::addOutputPin(const QString& name, PinType type)
 {
 	_outputPins.append({ _nextPinId++, name, PinDirection::Output, type, 0, 0 });
+	updateSize();
+	emit pinsChanged();
 }
 /*
 * @brief 清除引脚
@@ -204,6 +209,55 @@ int BlueprintNode::inputPinCount() const
 int BlueprintNode::outputPinCount() const
 {
 	return _outputPins.size();
+}
+
+/*
+* @brief 引脚场景坐标
+* @param
+* @return 引脚场景坐标
+*/
+QPointF BlueprintNode::pinScenePos(bool isOutput, int index) const
+{
+	return isOutput ? getOutputPinScenePos(index) : getInputPinScenePos(index);
+}
+/*
+* @brief 引脚信息
+* @param isOutput 引脚输入输出类型
+* @param index 引脚索引
+* @param pinId 接受id
+* @param pinName 接收引脚名
+* @param pinType 接收引脚类型
+* @return 
+*/
+bool BlueprintNode::pinInfo(bool isOutput, int index, int& pinId, QString& pinName, PinType& pinType) const
+{
+	const QList<Pin>& pins = isOutput ? _outputPins : _inputPins;
+	if (index < 0 || index >= pins.size()) return false;
+	pinId = pins[index].id;
+	pinName = pins[index].name;
+	pinType = pins[index].type;
+	return true;
+}
+/*
+* @brief 引脚颜色
+* @param isOutput 引脚输入输出类型
+* @param index 引脚索引
+* @return 引脚颜色
+*/
+QColor BlueprintNode::pinColor(bool isOutput, int index) const
+{
+	const QList<Pin>& pins = isOutput ? _outputPins : _inputPins;
+	if (index < 0 || index >= pins.size()) return QColor("#94A3B8");
+	return pinColorFor(pins[index].type);
+}
+/*
+* @brief 引脚id
+* @param
+* @return 引脚id
+*/
+int BlueprintNode::nodeId() const
+{
+	return this->_nodeId;
 }
 /*
 * @brief 设置节点名称
@@ -230,7 +284,7 @@ QPointF BlueprintNode::getOutputPinScenePos(int index) const
 {
 	if (index < 0 || index >= _outputPins.size())
 		return {};
-	return mapToScene(QPointF(0.0, _outputPins[index].localY));
+	return mapToScene(QPointF(kNodeWidth, _outputPins[index].localY));
 }
 
 /*
@@ -345,17 +399,18 @@ void BlueprintNode::mousePressEvent(QGraphicsSceneMouseEvent* event)
 		int  pinIdx;
 		if (hitPin(event->scenePos(), isOut, pinIdx))
 		{
-			if (isOut)//如果选中的是输出引脚，记录拖拽状态和引脚索引
-			{
-				_isDraggingPin = true;
-				_draggingPinId = pinIdx;
-				_dragCurrentScenePos = event->scenePos();
-				update();
-			}
+			emit clicked(_nodeName, 
+				isOut ? _outputPins[pinIdx].id : _inputPins[pinIdx].id, 
+				isOut ? _outputPins[pinIdx].name : _inputPins[pinIdx].name,
+				isOut ? _outputPins[pinIdx].type : _inputPins[pinIdx].type,
+				event->scenePos());
+			emit pinPressed(this, isOut, pinIdx, event->scenePos());
 			event->accept();
 			return;
 		}
+		emit clicked(_nodeName, _nodeType, event->scenePos());
 	}
+	QGraphicsObject::mousePressEvent(event);
 }
 /*
 * @brief 鼠标双击事件，双击直接向上抛信号

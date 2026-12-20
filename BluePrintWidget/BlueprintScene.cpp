@@ -1,5 +1,6 @@
 #include "BlueprintScene.h"
 #include "BlueprintNode.h"
+#include <QDebug>
 BlueprintScene::BlueprintScene(QObject* parent)
 	:QGraphicsScene(parent), _gridSize(20.0),_gridColor(QColor(60,60,60,120)),_backgroundColor(QColor(45, 45, 48))
 {
@@ -11,12 +12,16 @@ BlueprintScene::BlueprintScene(QObject* parent)
 		auto* n = new BlueprintNode(NodeType::Event, QStringLiteral("Event Begin Play"));
 		n->setPos(-200, -100);
 		addItem(n);
+		connect(n,QOverload<const QString&, const NodeType&, const QPointF&>::of(&BlueprintNode::clicked),this,&BlueprintScene::printNodeInfo);
+		connect(n,QOverload<const QString&, const int&, const QString&, const PinType&, const QPointF&>::of(&BlueprintNode::clicked),this,&BlueprintScene::printPinInfo);
 	}
 	// 2. Function 节点
 	{
 		auto* n = new BlueprintNode(NodeType::Function, QStringLiteral("Add Two Ints"));
 		n->setPos(60, -100);
 		addItem(n);
+		connect(n, QOverload<const QString&, const NodeType&, const QPointF&>::of(&BlueprintNode::clicked), this, &BlueprintScene::printNodeInfo);
+		connect(n, QOverload<const QString&, const int&, const QString&, const PinType&, const QPointF&>::of(&BlueprintNode::clicked), this, &BlueprintScene::printPinInfo);
 	}
 	// 3. Branch 节点
 	{
@@ -113,4 +118,14 @@ void BlueprintScene::drawBackground(QPainter* painter, const QRectF& rect)
 	painter->setPen(originPen);
 	painter->drawLine(QPointF(0, top),    QPointF(0, bottom));  // Y 轴
 	painter->drawLine(QPointF(left, 0),   QPointF(right, 0));   // X 轴
+}
+
+void BlueprintScene::printNodeInfo(const QString& nodeName, const NodeType& nodeType, const QPointF& scenePos)
+{
+	qDebug()<<QString::fromUtf8("当前节点: %1, 类型: %2, 位置: %3").arg(nodeName).arg(static_cast<int>(nodeType)).arg(scenePos.x())<<scenePos.y();	
+}
+
+void BlueprintScene::printPinInfo(const QString& nodeName, const int& pinId, const QString& pinName, const PinType& pinType, const QPointF& scenePos)
+{
+	qDebug() << QString::fromUtf8("当前节点: %1, 引脚ID: %2, 引脚名: %3, 引脚类型: %4, 位置: %5").arg(nodeName).arg(pinId).arg(pinName).arg(static_cast<int>(pinType)).arg(scenePos.x()) << scenePos.y();
 }

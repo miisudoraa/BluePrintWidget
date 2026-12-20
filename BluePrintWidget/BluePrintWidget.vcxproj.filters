@@ -29,24 +29,47 @@
     <QtUic Include="BluePrintWidget.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtMoc Include="BluePrintWidget.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <ClCompile Include="BluePrintWidget.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BasicBluePrintUnit\BasicBluePrintUnit.cpp">
+    <ClCompile Include="BlueprintConnection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="BlueprintEditorWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="BlueprintNode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="BlueprintScene.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mainWindow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="BasicBluePrintUnit\BasicBluePrintUnit.h">
+    <QtMoc Include="mainWindow.h">
       <Filter>Header Files</Filter>
     </QtMoc>
+    <QtMoc Include="BlueprintEditorWidget.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="BlueprintScene.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="BlueprintNode.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BlueprintPin.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BlueprintConnection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -18,6 +18,7 @@
 5.上传git便于我在不同计算机随心所欲的开发维护
 6.使用qt6.9.3，但是也要做qt5的向下兼容
 */
+static int g_nodeIdSeq = 0;//自增id
 class BlueprintNode  : public QGraphicsObject
 {
 	Q_OBJECT
@@ -35,6 +36,11 @@ public:
 	void clearPins();
 	int inputPinCount() const;
 	int outputPinCount() const;
+	//引脚坐标
+	QPointF pinScenePos(bool isOutput, int index) const;
+	bool pinInfo(bool isOutput, int index, int& pinId, QString& pinName, PinType& pinType) const;
+	QColor pinColor(bool isOutput, int index) const;
+	int nodeId() const;
 	// ====== 属性读写 ======
 	NodeType nodeType() const { return _nodeType; }
 	QString nodeName() const { return _nodeName; }
@@ -46,10 +52,13 @@ public:
 	bool hitPin(const QPointF& scenePos, bool& isOutput, int& pinIndex) const;
 
 signals:
-	void clicked();
+	void clicked(const QString& nodeName, const NodeType& nodeType,const QPointF& scenePos);
+	void clicked(const QString& nodeName, const int& pinId,const QString&pinName, const PinType& pinType,const QPointF& scenePos);
 	void doubleClicked();
 	void selected();
 	void nodeMoved();
+	void pinPressed(BlueprintNode* node, bool isOutput, int pinIndex, const QPointF& scenePos);
+	void pinsChanged();
 protected:
 	// ====== 事件重写 ======
 	void mousePressEvent(QGraphicsSceneMouseEvent* event) override;
@@ -64,24 +73,25 @@ private:
 	QColor pinColorFor(PinType t) const;//根据引脚类型返回引脚颜色
 private:
 	// ====== 基础属性 ======
-	NodeType     _nodeType;       // 节点类型
-	QString      _nodeName;       // 节点显示名称
-	QColor       _titleColor;     // 标题栏颜色（按类型定）
-	QColor       _bodyColor;      // 主体背景色
+	int _nodeId;
+	NodeType _nodeType;       // 节点类型
+	QString _nodeName;       // 节点显示名称
+	QColor _titleColor;     // 标题栏颜色（按类型定）
+	QColor _bodyColor;      // 主体背景色
 
 	// ====== 引脚数据 ======
 	struct Pin {
-		int          id;
-		QString      name;
+		int id;
+		QString name;
 		PinDirection direction;
-		PinType      type;
-		qreal        localX;
-		qreal        localY;
+		PinType type;
+		qreal localX;
+		qreal localY;
 		// 连接线的起点/终点（贝塞尔曲线控制点相关）
 	};
 	struct PinTypeStyle {
 		PinType type;		//引脚类型
-		QColor  color;      // 引脚圆点颜色
+		QColor color;      // 引脚圆点颜色
 		QString symbol;     // 前缀符号（如 % 表示整数）
 	};
 	// 映射关系示例：
