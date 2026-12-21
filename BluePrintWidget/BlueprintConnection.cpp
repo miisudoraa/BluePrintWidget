@@ -45,6 +45,16 @@ void BlueprintConnection::updatePendingEnd(const QPointF& scenePos)
 	setPath(buildPath(_startPos, _srcIsOutput, _endPos, !_srcIsOutput));
 }
 
+/*
+* @brief 设置绘制终止信息
+* @param a 起始节点
+* @param aIsOutput 判断起始点是否是输出
+* @param aIndex 起始节点索引值
+* @param b 目标节点
+* @param bIsOutput 判断目标点是否是输出
+* @param bIndex 目标节点索引值
+* @return
+*/
 void BlueprintConnection::setEndpoints(BlueprintNode* a, bool aIsOutput, int aIndex, BlueprintNode* b, bool bIsOutput, int bIndex)
 {
 	if (!a || !b) return;
@@ -64,14 +74,27 @@ void BlueprintConnection::setEndpoints(BlueprintNode* a, bool aIsOutput, int aIn
 	refresh();
 }
 
+/*
+* @brief 正在绘制标志
+* @param 
+* @return true 正在绘制 false 绘制落地
+*/
 bool BlueprintConnection::isPending() const
 {
 	return _pending;
 }
 
+
+/*
+* @brief 曲线更新
+* @param
+* @return
+*/
 void BlueprintConnection::refresh()
 {
-	if (_pending) return;
+	//正在绘制，返回
+	if (_pending) 
+		return;
 	if (!_srcNode || !_dstNode) 
 	{ 
 		setVisible(false); 
@@ -85,6 +108,11 @@ void BlueprintConnection::refresh()
 	setPath(buildPath(_startPos, _srcIsOutput, _endPos, _dstIsOutput));
 }
 
+/*
+* @brief 设置颜色
+* @param color 颜色属性
+* @return
+*/
 void BlueprintConnection::setColor(const QColor& color)
 {
 	_color = color.isValid() ? color : _color;
@@ -92,17 +120,33 @@ void BlueprintConnection::setColor(const QColor& color)
 		refresh();
 }
 
+/*
+* @brief 设置引脚信息
+* @param node 节点
+* @param isOutPut 引脚方向
+* @param pinIndex 引脚索引
+* @return true false
+*/
 bool BlueprintConnection::connectsPin(const BlueprintNode* node, bool isOutput, int pinIndex) const
 {
 	return (_srcNode == node && _srcIsOutput == isOutput && _srcIndex == pinIndex)
 		|| (_dstNode == node && _dstIsOutput == isOutput && _dstIndex == pinIndex);
 }
 
+/*
+* @brief 获取源节点引脚
+* @param
+* @return 引脚引用
+*/
 PinRef BlueprintConnection::sourceRef() const
 {
 	return PinRef{ _srcNode.data(), _srcIsOutput, _srcIndex };
 }
-
+/*
+* @brief 获取目标节点引脚
+* @param
+* @return 引脚引用
+*/
 PinRef BlueprintConnection::targetRef() const
 {
 	return PinRef{ _dstNode.data(), _dstIsOutput, _dstIndex };
@@ -119,6 +163,14 @@ void BlueprintConnection::applyPen(bool preview)
 	setPen(pen);
 }
 
+/*
+* @brief 构建路径
+* @param start 起点
+* @param startIsOutput 起点方向
+* *@param start 终点
+* @param startIsOutput 终点方向
+* @return 贝塞尔路径
+*/
 QPainterPath BlueprintConnection::buildPath(const QPointF& start, bool startIsOutput, const QPointF& end, bool endIsOutput)
 {
 	qreal dx = end.x() - start.x();
