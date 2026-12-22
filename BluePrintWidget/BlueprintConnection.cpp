@@ -116,14 +116,16 @@ void BlueprintConnection::refresh()
 void BlueprintConnection::setColor(const QColor& color)
 {
 	_color = color.isValid() ? color : _color;
-	if (!_pending) 
+	if (_pending)
+		applyPen(true);
+	else
 		refresh();
 }
 
 /*
-* @brief 设置引脚信息
+* @brief 判断该连线是否连接了某引脚
 * @param node 节点
-* @param isOutPut 引脚方向
+* @param isOutput 引脚方向
 * @param pinIndex 引脚索引
 * @return true false
 */
@@ -179,6 +181,6 @@ QPainterPath BlueprintConnection::buildPath(const QPointF& start, bool startIsOu
 	const QPointF c1(start.x() + (startIsOutput ? offset : -offset), start.y());//贝塞尔控制点1
 	const QPointF c2(end.x() + (endIsOutput ? offset : -offset), end.y());//贝塞尔控制点2
 	QPainterPath path(start);
-	path.cubicTo(c1, c2, end);//三点控制
-	return QPainterPath();
+	path.cubicTo(c1, c2, end);//两点控制+终点
+	return path;
 }

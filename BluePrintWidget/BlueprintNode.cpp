@@ -90,7 +90,7 @@ void BlueprintNode::paint(QPainter* painter, const QStyleOptionGraphicsItem* opt
 	painter->setPen(QPen(borderColor, (option->state & QStyle::State_Selected) ? 2.0 : 1.0));//设置边框颜色和宽度
 	painter->setBrush(bodyBg);//设置填充颜色
 	painter->drawRoundedRect(nodeRect, r, r);//绘制圆角矩形
-	//切掉底部三角区
+	//去掉下方圆角
 	painter->setBrush(bodyBg);
 	painter->setPen(Qt::NoPen);
 	painter->drawRect(QRectF(0, kTitleBarHeight, w, h - kTitleBarHeight));
@@ -288,7 +288,7 @@ QPointF BlueprintNode::getOutputPinScenePos(int index) const
 }
 
 /*
-* @brief 命中检测，检测范围为引脚原点的 2 倍半径
+* @brief 命中检测，检测范围为引脚原点的 2 倍半径内接菱形
 * @param  scenePos 鼠标点击位置
 * @param  isOutput 输出引脚标志
 * @param  pinIndex 引脚索引
@@ -324,8 +324,8 @@ bool BlueprintNode::hitPin(const QPointF& scenePos, bool& isOutput, int& pinInde
 }
 /*
 * @brief 根据节点引脚数重新计算高度
-* @param t 节点类型
-* @return 标题栏颜色
+* @param 
+* @return
 */
 void BlueprintNode::updateSize()
 {
@@ -352,7 +352,7 @@ qreal BlueprintNode::pinLocalY(int row) const
 /*
 * @brief 根据节点类型返回标题栏颜色
 * @param t 节点类型
-* @return 标题栏颜色
+* @return 标题栏色相
 */
 qreal BlueprintNode::titleColorFor(NodeType t) const
 {
@@ -399,6 +399,11 @@ void BlueprintNode::mousePressEvent(QGraphicsSceneMouseEvent* event)
 		int  pinIdx;
 		if (hitPin(event->scenePos(), isOut, pinIdx))
 		{
+			//将节点标记为拉线状态，此时节点位置不会随着鼠标拖拽而移动
+			_isDraggingPin = true;
+			_draggingPinId = isOut ? _outputPins[pinIdx].id : _inputPins[pinIdx].id;
+			_dragCurrentScenePos = event->scenePos();
+
 			emit clicked(_nodeName, 
 				isOut ? _outputPins[pinIdx].id : _inputPins[pinIdx].id, 
 				isOut ? _outputPins[pinIdx].name : _inputPins[pinIdx].name,

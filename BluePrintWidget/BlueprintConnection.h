@@ -14,7 +14,7 @@ struct BezierControlPoints
 	QPointF cp1;
 	QPointF cp2;
 };
-//引出节点携带的数据(先占位，传递数据的逻辑先不写，因为要判断前点的类型，先考虑泛型思路，等拉线逻辑完善后再做)
+//引出节点携带的数据(先占位，传递数据的逻辑先不写，因为要判断前点的类型，先考虑泛型思路)
 struct FormerNodePinData
 {
 	int nodeId;
@@ -57,7 +57,7 @@ private:
 private:
 	QPointer<BlueprintNode> _srcNode;   // 出发节点智能指针
 	QPointer<BlueprintNode> _dstNode;	// 目标节点
-	//判断
+
 	bool _srcIsOutput = false;
 	bool _dstIsOutput = false;
 	int _srcIndex = -1;

@@ -18,7 +18,7 @@
 5.上传git便于我在不同计算机随心所欲的开发维护
 6.使用qt6.9.3，但是也要做qt5的向下兼容
 */
-static int g_nodeIdSeq = 0;//自增id
+static int g_nodeIdSeq = 0;//节点分配器
 class BlueprintNode  : public QGraphicsObject
 {
 	Q_OBJECT
@@ -87,7 +87,6 @@ private:
 		PinType type;
 		qreal localX;
 		qreal localY;
-		// 连接线的起点/终点（贝塞尔曲线控制点相关）
 	};
 	struct PinTypeStyle {
 		PinType type;		//引脚类型
