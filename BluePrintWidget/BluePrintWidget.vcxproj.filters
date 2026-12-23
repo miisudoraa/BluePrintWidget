@@ -34,19 +34,19 @@
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BlueprintConnection.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="BlueprintEditorWidget.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BlueprintNode.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BlueprintScene.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="mainWindow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\BlueprintUI\BlueprintConnection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\BlueprintUI\BlueprintNode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\BlueprintUI\BlueprintScene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -57,18 +57,18 @@
     <QtMoc Include="BlueprintEditorWidget.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="BlueprintScene.h">
+    <QtMoc Include="include\BluePrintUI\BlueprintNode.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="BlueprintNode.h">
+    <QtMoc Include="include\BluePrintUI\BlueprintScene.h">
       <Filter>Header Files</Filter>
     </QtMoc>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BlueprintPin.h">
+    <ClInclude Include="include\BluePrintUI\BlueprintConnection.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="BlueprintConnection.h">
+    <ClInclude Include="include\BluePrintUI\BlueprintPin.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

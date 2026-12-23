@@ -105,14 +105,19 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|Win32'">
   </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDIr)include\BluePrintUI;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="source\BlueprintUI\BlueprintConnection.cpp" />
+    <ClCompile Include="source\BlueprintUI\BlueprintNode.cpp" />
+    <ClCompile Include="source\BlueprintUI\BlueprintScene.cpp" />
     <QtRcc Include="BluePrintWidget.qrc" />
     <QtUic Include="BluePrintWidget.ui" />
     <QtMoc Include="mainWindow.h" />
-    <ClCompile Include="BlueprintConnection.cpp" />
     <ClCompile Include="BlueprintEditorWidget.cpp" />
-    <ClCompile Include="BlueprintNode.cpp" />
-    <ClCompile Include="BlueprintScene.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="mainWindow.cpp" />
   </ItemGroup>
@@ -120,14 +125,10 @@
     <QtMoc Include="BlueprintEditorWidget.h" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="BlueprintScene.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <QtMoc Include="BlueprintNode.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="BlueprintConnection.h" />
-    <ClInclude Include="BlueprintPin.h" />
+    <ClInclude Include="include\BluePrintUI\BlueprintConnection.h" />
+    <ClInclude Include="include\BluePrintUI\BlueprintPin.h" />
+    <QtMoc Include="include\BluePrintUI\BlueprintScene.h" />
+    <QtMoc Include="include\BluePrintUI\BlueprintNode.h" />
   </ItemGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Win32'" Label="Configuration">
     <ClCompile>
