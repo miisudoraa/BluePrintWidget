@@ -71,5 +71,8 @@
     <ClInclude Include="include\BluePrintUI\BlueprintPin.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="test_example\testforFuncConnection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

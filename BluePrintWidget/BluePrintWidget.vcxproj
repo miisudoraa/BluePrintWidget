@@ -107,7 +107,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDIr)include\BluePrintUI;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>E:\personal\CplusplusProjects\BluePrintWidget\BluePrintWidget\test_example;$(ProjectDIr)include\BluePrintUI;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -127,6 +127,7 @@
   <ItemGroup>
     <ClInclude Include="include\BluePrintUI\BlueprintConnection.h" />
     <ClInclude Include="include\BluePrintUI\BlueprintPin.h" />
+    <ClInclude Include="test_example\testforFuncConnection.h" />
     <QtMoc Include="include\BluePrintUI\BlueprintScene.h" />
     <QtMoc Include="include\BluePrintUI\BlueprintNode.h" />
   </ItemGroup>
